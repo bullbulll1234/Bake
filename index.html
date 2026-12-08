@@ -16,401 +16,661 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+
 <style>
-:root{--ink:#2a1a14;--soft:#6b5a50;--bg:#fffdf8;--pist:#cfdca3;--pist-d:#5d7a2b;--berry:#d63c6a;--berry-d:#b32a54;--sun:#f6c445;--line:#e7e1d4;--r:18px}
-*{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{background:var(--bg);color:var(--ink);font:16px/1.6 "DM Sans",sans-serif;-webkit-font-smoothing:antialiased}
-h1,h2,h3,h4,.brand{font-family:"Bricolage Grotesque",sans-serif;line-height:1.1}
-img{max-width:100%;display:block}
-a{color:inherit}
-button,input,select,textarea{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--berry);outline-offset:2px}
-.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:#fff;font-weight:700;text-decoration:none;cursor:pointer;transition:background .15s,transform .15s}
-.btn:hover{transform:translateY(-2px)}
-.btn.berry{background:var(--berry);border-color:var(--berry)}.btn.berry:hover{background:var(--berry-d);border-color:var(--berry-d)}
-.btn.ghost{background:transparent;color:var(--ink)}.btn.ghost:hover{background:#fff}
-.btn.sm{padding:7px 14px;font-size:14px}
-
-/* header */
-header{position:sticky;top:0;z-index:30;background:rgba(255,253,248,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;text-decoration:none}
-.brand img{width:40px;height:40px;border-radius:50%;object-fit:cover}
-.links{display:flex;align-items:center;gap:26px;font-weight:500}
-.links a{text-decoration:none}.links a:hover{color:var(--berry)}
-.cart-btn{position:relative;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:9px 18px;font-weight:700;cursor:pointer}
-.cart-btn b{background:var(--sun);color:var(--ink);border-radius:999px;padding:1px 8px;margin-left:6px;font-size:13px}
-#menu-btn{display:none;background:none;border:0;font-size:26px;cursor:pointer}
-
-/* hero */
-.hero{background:var(--pist);overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding-top:64px;padding-bottom:72px}
-.hero h1{font-size:clamp(40px,6vw,68px);font-weight:800;letter-spacing:-.02em}
-.hero p{margin:20px 0 28px;max-width:46ch;font-size:18px;color:#3b3a28}
-.cta{display:flex;gap:12px;flex-wrap:wrap}
-.stack{position:relative;height:380px}
-.stack img{position:absolute;width:56%;aspect-ratio:1;object-fit:cover;border:6px solid #fff;border-radius:var(--r);box-shadow:0 14px 30px -12px rgba(42,26,20,.45);background:#eee}
-.stack img:nth-child(1){left:0;top:30px;transform:rotate(-7deg)}
-.stack img:nth-child(2){right:0;top:0;transform:rotate(6deg)}
-.stack img:nth-child(3){left:22%;bottom:0;transform:rotate(-2deg);width:52%}
-.stack .tag{position:absolute;right:4%;bottom:26px;z-index:2;background:var(--sun);border-radius:50%;width:104px;height:104px;display:grid;place-items:center;text-align:center;font:800 15px/1.15 "Bricolage Grotesque";transform:rotate(10deg)}
-
-/* promise strip */
-.strip{background:var(--ink);color:#fff}
-.strip .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding-top:18px;padding-bottom:18px;font-weight:500;text-align:center}
-
-/* menu */
-section{padding:72px 0}
-.head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
-.head h2{font-size:clamp(30px,4vw,44px);font-weight:800}
-.tools{display:flex;gap:10px;flex-wrap:wrap}
-.tools input,.tools select{border:2px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;min-width:0}
-.tools input:focus,.tools select:focus{border-color:var(--berry);outline:0}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px;margin-top:32px}
-.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
-.card:hover{transform:translateY(-4px);box-shadow:0 16px 28px -16px rgba(42,26,20,.4)}
-.ph{position:relative;aspect-ratio:4/3;background:var(--pist);cursor:pointer}
-.ph img{width:100%;height:100%;object-fit:cover}
-.ph img.fb{object-fit:contain;padding:28px}
-.badge{position:absolute;left:12px;top:12px;background:var(--sun);font-weight:700;font-size:12px;padding:3px 10px;border-radius:999px}
-.badge.new{background:var(--pist-d);color:#fff}
-.body{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
-.body small{color:var(--pist-d);font-weight:700}
-.body h4{font-size:19px;font-weight:700}
-.body p{color:var(--soft);font-size:14px;flex:1}
-.row{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
-.price{font:800 20px "Bricolage Grotesque"}
-.empty{margin-top:40px;text-align:center;color:var(--soft)}
-
-/* about */
-.about{background:var(--pist)}
-.about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
-.about h2{font-size:clamp(28px,4vw,40px);font-weight:800;margin-bottom:16px}
-.about p{margin-bottom:14px;max-width:60ch}
-.about img{border-radius:var(--r);border:6px solid #fff;box-shadow:0 14px 30px -14px rgba(42,26,20,.4);transform:rotate(2deg)}
-
-/* payment */
-.pay{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:28px;max-width:760px}
-.pay div{border:2px solid var(--ink);border-radius:var(--r);padding:20px}
-.pay h4{font-size:20px;margin-bottom:6px}.pay p{color:var(--soft);font-size:15px}
-
-/* footer */
-footer{background:var(--ink);color:#f3ece4;padding:56px 0 0}
-footer .wrap{display:grid;grid-template-columns:1.2fr 1.2fr 1fr 1fr;gap:28px}
-footer h4{font-size:18px;margin-bottom:8px}
-footer p,footer a{font-size:15px;color:#d8cdc2}
-footer a:hover{color:var(--sun)}
-.soc{display:flex;gap:14px}.soc svg{width:26px;height:26px;fill:currentColor}
-.copy{margin-top:40px;padding:16px;text-align:center;font-size:14px;background:rgba(0,0,0,.25);color:#b9ada2}
-
-/* cart */
-.drawer{position:fixed;top:0;right:0;bottom:0;width:min(400px,100%);background:#fff;z-index:40;display:flex;flex-direction:column;transform:translateX(105%);transition:transform .25s;box-shadow:-20px 0 40px -20px rgba(0,0,0,.35)}
-.drawer.open{transform:none}
-.drawer>div{padding:18px 20px}
-.drawer .top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}
-.drawer .top h4{font-size:22px}
-#cart-items{flex:1;overflow:auto;display:flex;flex-direction:column;gap:14px}
-.ci{display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:center}
-.ci img{width:56px;height:56px;border-radius:12px;object-fit:cover;background:var(--pist)}
-.ci .n{font-weight:700;font-size:15px;line-height:1.3}.ci .s{font-size:13px;color:var(--soft)}
-.qty{display:flex;gap:6px;margin-top:6px}
-.qty button{min-width:30px;height:30px;border:1px solid var(--line);background:#fff;border-radius:8px;cursor:pointer;padding:0 8px}
-.qty button:hover{background:var(--pist)}
-.drawer .bot{border-top:1px solid var(--line)}
-.total{display:flex;justify-content:space-between;font:800 20px "Bricolage Grotesque";margin-bottom:12px}
-.none{color:var(--soft);text-align:center;margin-top:30px}
-.fab{position:fixed;left:50%;bottom:18px;transform:translate(-50%,140%);z-index:25;box-shadow:0 10px 24px -8px rgba(0,0,0,.5);transition:transform .25s}
-.fab.show{transform:translate(-50%,0)}
-.scrim{position:fixed;inset:0;background:rgba(42,26,20,.45);z-index:35;display:none}
-.scrim.on{display:block}
-
-/* modal */
-.modal{position:fixed;inset:0;background:rgba(42,26,20,.55);z-index:50;display:none;align-items:center;justify-content:center;padding:16px}
-.modal.on{display:flex}
-.sheet{background:var(--bg);border-radius:22px;width:100%;max-width:480px;max-height:92vh;overflow:auto}
-.sheet .in{padding:22px}
-.sheet h3{font-size:24px;font-weight:800}
-.x{background:none;border:0;font-size:22px;cursor:pointer;padding:4px 8px}
-.sheet label{display:block;font-size:14px;font-weight:500;margin-top:12px}
-.sheet input,.sheet textarea{width:100%;border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}
-.sheet input:focus,.sheet textarea:focus{border-color:var(--berry);outline:0}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.err{color:var(--berry-d);font-size:13px;margin-top:4px}
-.acts{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
-#d-img{width:100%;height:240px;object-fit:cover;background:var(--pist)}
-.hidden{display:none}
-
-@media(max-width:820px){
- .hero .wrap,.about .wrap{grid-template-columns:1fr}
- .hero .wrap{padding-top:40px;padding-bottom:48px}
- .stack{height:300px}
- footer .wrap{grid-template-columns:1fr 1fr}
- .links a{display:none}
- .strip .wrap{grid-template-columns:1fr;gap:4px}
- section{padding:52px 0}
+/* ===== Tema ===== */
+:root {
+  --choc-900: #24130c;   /* background utama */
+  --choc-800: #2f1b11;
+  --choc-700: #3d2417;
+  --choc-600: #55341f;
+  --cream: #fff4e4;
+  --cream-2: #f1dfc6;
+  --muted: #cdb497;
+  --caramel: #e9a23b;
+  --caramel-d: #c9831c;
+  --pist: #b9cf7c;
+  --line: rgba(255, 244, 228, .14);
+  --radius: 20px;
 }
-@media(max-width:480px){footer .wrap{grid-template-columns:1fr}.two{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* ===== Dasar ===== */
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body {
+  background: var(--choc-900);
+  color: var(--cream);
+  font: 16px/1.65 "DM Sans", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4, .brand { font-family: "Bricolage Grotesque", sans-serif; line-height: 1.1; }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--caramel); outline-offset: 2px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+.hidden { display: none; }
+
+/* ===== Tombol ===== */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 12px 24px; border-radius: 999px;
+  border: 2px solid var(--cream); background: var(--cream); color: var(--choc-900);
+  font-weight: 700; text-decoration: none; cursor: pointer;
+  transition: background .15s, transform .15s, box-shadow .15s;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn.gold { background: var(--caramel); border-color: var(--caramel); color: var(--choc-900); }
+.btn.gold:hover { background: #f4b552; border-color: #f4b552; box-shadow: 0 8px 20px -8px rgba(233, 162, 59, .7); }
+.btn.ghost { background: transparent; color: var(--cream); border-color: var(--line); }
+.btn.ghost:hover { background: rgba(255, 244, 228, .08); border-color: var(--cream); }
+.btn.sm { padding: 7px 14px; font-size: 14px; }
+
+/* ===== Header ===== */
+header {
+  position: sticky; top: 0; z-index: 30;
+  background: rgba(36, 19, 12, .88); backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.nav { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 22px; text-decoration: none; }
+.brand img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid var(--caramel); }
+.links { display: flex; align-items: center; gap: 26px; font-weight: 500; }
+.links a { text-decoration: none; color: var(--cream-2); }
+.links a:hover { color: var(--caramel); }
+.cart-btn {
+  background: var(--caramel); color: var(--choc-900); border: 0; border-radius: 999px;
+  padding: 9px 18px; font-weight: 700; cursor: pointer;
+}
+.cart-btn b { background: var(--choc-900); color: var(--caramel); border-radius: 999px; padding: 1px 8px; margin-left: 6px; font-size: 13px; }
+
+/* ===== Hero ===== */
+.hero {
+  background:
+    radial-gradient(600px 300px at 85% 10%, rgba(233, 162, 59, .22), transparent 70%),
+    linear-gradient(160deg, var(--choc-600), var(--choc-800));
+  overflow: hidden;
+}
+.hero .wrap {
+  display: grid; grid-template-columns: 1.05fr .95fr; gap: 40px; align-items: center;
+  padding-top: 64px; padding-bottom: 76px;
+}
+.eyebrow {
+  display: inline-block; margin-bottom: 16px; padding: 4px 14px; border-radius: 999px;
+  background: rgba(233, 162, 59, .16); color: var(--caramel); font-weight: 700; font-size: 14px;
+}
+.hero h1 { font-size: clamp(40px, 6vw, 68px); font-weight: 800; letter-spacing: -.02em; }
+.hero h1 em { font-style: normal; color: var(--caramel); }
+.hero p { margin: 20px 0 28px; max-width: 46ch; font-size: 18px; color: var(--cream-2); }
+.cta { display: flex; gap: 12px; flex-wrap: wrap; }
+
+.stack { position: relative; height: 380px; }
+.stack img {
+  position: absolute; width: 56%; aspect-ratio: 1; object-fit: cover;
+  border: 6px solid var(--cream); border-radius: var(--radius);
+  box-shadow: 0 18px 34px -12px rgba(0, 0, 0, .6); background: var(--cream-2);
+}
+.stack img:nth-child(1) { left: 0; top: 30px; transform: rotate(-7deg); }
+.stack img:nth-child(2) { right: 0; top: 0; transform: rotate(6deg); }
+.stack img:nth-child(3) { left: 22%; bottom: 0; width: 52%; transform: rotate(-2deg); }
+.stack .tag {
+  position: absolute; right: 4%; bottom: 26px; z-index: 2;
+  width: 104px; height: 104px; display: grid; place-items: center; text-align: center;
+  border-radius: 50%; background: var(--caramel); color: var(--choc-900);
+  font: 800 15px/1.15 "Bricolage Grotesque"; transform: rotate(10deg);
+}
+
+/* ===== Strip janji ===== */
+.strip { background: var(--caramel); color: var(--choc-900); }
+.strip .wrap {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+  padding-top: 14px; padding-bottom: 14px; font-weight: 700; text-align: center;
+}
+
+/* ===== Section & menu ===== */
+section { padding: 76px 0; }
+.head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; }
+.head h2, .title { font-size: clamp(30px, 4vw, 44px); font-weight: 800; }
+.tools { display: flex; gap: 10px; flex-wrap: wrap; }
+.tools input, .tools select {
+  min-width: 0; padding: 10px 16px; border-radius: 999px;
+  border: 2px solid var(--line); background: var(--choc-700);
+}
+.tools input::placeholder { color: var(--muted); }
+.tools input:focus, .tools select:focus { border-color: var(--caramel); outline: 0; }
+.tools option { background: var(--choc-800); }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 24px; margin-top: 32px; }
+.card {
+  display: flex; flex-direction: column; overflow: hidden;
+  background: var(--cream); color: var(--choc-900);
+  border-radius: var(--radius);
+  transition: transform .2s, box-shadow .2s;
+}
+.card:hover { transform: translateY(-5px); box-shadow: 0 22px 36px -18px rgba(0, 0, 0, .8); }
+.ph { position: relative; aspect-ratio: 4/3; background: var(--cream-2); cursor: pointer; overflow: hidden; }
+.ph img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s; }
+.card:hover .ph img { transform: scale(1.06); }
+.ph img.fb { object-fit: contain; padding: 28px; }
+.badge {
+  position: absolute; left: 12px; top: 12px; padding: 3px 10px; border-radius: 999px;
+  background: var(--caramel); color: var(--choc-900); font-weight: 700; font-size: 12px;
+}
+.badge.new { background: var(--choc-700); color: var(--cream); }
+.body { display: flex; flex-direction: column; gap: 6px; flex: 1; padding: 16px; }
+.body small { color: var(--caramel-d); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; font-size: 12px; }
+.body h4 { font-size: 19px; font-weight: 700; }
+.body p { flex: 1; color: #6e5646; font-size: 14px; }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 10px; }
+.price { font: 800 20px "Bricolage Grotesque"; }
+.card .btn.ghost { color: var(--choc-900); border-color: rgba(36, 19, 12, .25); }
+.card .btn.ghost:hover { background: rgba(36, 19, 12, .06); border-color: var(--choc-900); }
+.card .btn.gold { background: var(--choc-900); border-color: var(--choc-900); color: var(--cream); }
+.card .btn.gold:hover { background: var(--choc-600); border-color: var(--choc-600); box-shadow: none; }
+.empty { margin-top: 40px; text-align: center; color: var(--muted); }
+
+/* ===== Tentang ===== */
+.about { background: var(--choc-800); border-block: 1px solid var(--line); }
+.about .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+.about h2 { font-size: clamp(28px, 4vw, 40px); font-weight: 800; margin-bottom: 16px; }
+.about p { margin-bottom: 14px; max-width: 60ch; color: var(--cream-2); }
+.about img {
+  border-radius: var(--radius); border: 6px solid var(--cream);
+  box-shadow: 0 18px 34px -14px rgba(0, 0, 0, .7); transform: rotate(2deg);
+}
+
+/* ===== Pembayaran ===== */
+.sub { color: var(--muted); margin-top: 8px; }
+.pay { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-top: 28px; max-width: 760px; }
+.pay div { padding: 22px; border-radius: var(--radius); background: var(--choc-700); border: 1px solid var(--line); }
+.pay h4 { font-size: 20px; margin-bottom: 6px; color: var(--caramel); }
+.pay p { color: var(--cream-2); font-size: 15px; }
+
+/* ===== Footer ===== */
+footer { background: #190c07; color: var(--cream-2); padding: 56px 0 0; }
+footer .wrap { display: grid; grid-template-columns: 1.2fr 1.2fr 1fr 1fr; gap: 28px; }
+footer h4 { font-size: 18px; margin-bottom: 8px; color: var(--cream); }
+footer p, footer a { font-size: 15px; color: var(--muted); }
+footer a:hover { color: var(--caramel); }
+.soc { display: flex; gap: 14px; }
+.soc svg { width: 26px; height: 26px; fill: currentColor; }
+.copy { margin-top: 40px; padding: 16px; text-align: center; font-size: 14px; background: rgba(0, 0, 0, .3); color: var(--muted); }
+
+/* ===== Keranjang ===== */
+.drawer {
+  position: fixed; top: 0; right: 0; bottom: 0; z-index: 40;
+  width: min(400px, 100%); display: flex; flex-direction: column;
+  background: var(--choc-800); border-left: 1px solid var(--line);
+  transform: translateX(105%); transition: transform .25s;
+  box-shadow: -20px 0 40px -20px rgba(0, 0, 0, .6);
+}
+.drawer.open { transform: none; }
+.drawer > div { padding: 18px 20px; }
+.drawer .top { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--line); }
+.drawer .top h4 { font-size: 22px; }
+#cart-items { flex: 1; overflow: auto; display: flex; flex-direction: column; gap: 14px; }
+.ci { display: grid; grid-template-columns: 56px 1fr; gap: 12px; align-items: center; }
+.ci img { width: 56px; height: 56px; border-radius: 12px; object-fit: cover; background: var(--cream-2); }
+.ci .n { font-weight: 700; font-size: 15px; line-height: 1.3; }
+.ci .s { font-size: 13px; color: var(--muted); }
+.qty { display: flex; gap: 6px; margin-top: 6px; }
+.qty button {
+  min-width: 30px; height: 30px; padding: 0 8px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--choc-700); border-radius: 8px;
+}
+.qty button:hover { background: var(--choc-600); }
+.drawer .bot { border-top: 1px solid var(--line); }
+.total { display: flex; justify-content: space-between; font: 800 20px "Bricolage Grotesque"; margin-bottom: 12px; }
+.none { color: var(--muted); text-align: center; margin-top: 30px; }
+.fab {
+  position: fixed; left: 50%; bottom: 18px; z-index: 25;
+  transform: translate(-50%, 140%); transition: transform .25s;
+  box-shadow: 0 10px 24px -8px rgba(0, 0, 0, .7);
+}
+.fab.show { transform: translate(-50%, 0); }
+.scrim { position: fixed; inset: 0; z-index: 35; display: none; background: rgba(15, 7, 4, .6); }
+.scrim.on { display: block; }
+
+/* ===== Modal ===== */
+.modal { position: fixed; inset: 0; z-index: 50; display: none; align-items: center; justify-content: center; padding: 16px; background: rgba(15, 7, 4, .7); }
+.modal.on { display: flex; }
+.sheet { width: 100%; max-width: 480px; max-height: 92vh; overflow: auto; background: var(--choc-800); border: 1px solid var(--line); border-radius: 22px; }
+.sheet .in { padding: 22px; }
+.sheet h3 { font-size: 24px; font-weight: 800; }
+.x { background: none; border: 0; font-size: 22px; cursor: pointer; padding: 4px 8px; }
+.sheet label { display: block; font-size: 14px; font-weight: 500; margin-top: 12px; color: var(--cream-2); }
+.sheet input, .sheet textarea {
+  width: 100%; padding: 10px 12px; border-radius: 12px;
+  border: 2px solid var(--line); background: var(--choc-700);
+}
+.sheet input:focus, .sheet textarea:focus { border-color: var(--caramel); outline: 0; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.err { color: #ff9b8a; font-size: 13px; margin-top: 4px; }
+.acts { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+#d-img { width: 100%; height: 240px; object-fit: cover; background: var(--cream-2); }
+
+/* ===== Responsif ===== */
+@media (max-width: 820px) {
+  .hero .wrap, .about .wrap { grid-template-columns: 1fr; }
+  .hero .wrap { padding-top: 40px; padding-bottom: 48px; }
+  .stack { height: 300px; }
+  footer .wrap { grid-template-columns: 1fr 1fr; }
+  .links a { display: none; }
+  .strip .wrap { grid-template-columns: 1fr; gap: 4px; }
+  section { padding: 52px 0; }
+}
+@media (max-width: 480px) {
+  footer .wrap, .two { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; scroll-behavior: auto !important; }
+}
 </style>
 </head>
+
 <body>
 <header>
- <div class="wrap nav">
-  <a href="#" class="brand"><img src="images/logo.jpg" alt="Logo Bean'S Bake">Bean'S Bake</a>
-  <nav class="links" aria-label="Navigasi utama">
-   <a href="#produk">Menu</a><a href="#tentang">Tentang</a><a href="#kontak">Kontak</a>
-   <button class="cart-btn" id="btn-cart" aria-label="Buka keranjang belanja">Keranjang<b id="cart-count">0</b></button>
-  </nav>
- </div>
+  <div class="wrap nav">
+    <a href="#" class="brand"><img src="images/logo.jpg" alt="Logo Bean'S Bake">Bean'S Bake</a>
+    <nav class="links" aria-label="Navigasi utama">
+      <a href="#produk">Menu</a>
+      <a href="#tentang">Tentang</a>
+      <a href="#kontak">Kontak</a>
+      <button class="cart-btn" id="btn-cart" aria-label="Buka keranjang belanja">Keranjang<b id="cart-count">0</b></button>
+    </nav>
+  </div>
 </header>
 
 <main>
-<div class="hero">
- <div class="wrap">
-  <div>
-   <h1>Cookies dan brownies yang baru keluar oven.</h1>
-   <p>Dubai chewy cookie, scoopable cookie choco pistachio, brownies fudgy, sampai soft cookie premium. Dibuat dari resep pilihan, tanpa pengawet, dan fresh setiap hari.</p>
-   <div class="cta">
-    <a href="#produk" class="btn berry">Lihat menu</a>
-    <a href="https://wa.me/6285123615246" target="_blank" rel="noopener noreferrer" class="btn ghost">Tanya via WhatsApp</a>
-   </div>
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Fresh setiap hari</span>
+        <h1>Cookies dan brownies yang <em>baru keluar oven.</em></h1>
+        <p>Dubai chewy cookie, scoopable cookie choco pistachio, brownies fudgy, sampai soft cookie premium. Dibuat dari resep pilihan, tanpa pengawet, dan fresh setiap hari.</p>
+        <div class="cta">
+          <a href="#produk" class="btn gold">Lihat menu</a>
+          <a href="https://wa.me/6285123615246" target="_blank" rel="noopener noreferrer" class="btn ghost">Tanya via WhatsApp</a>
+        </div>
+      </div>
+      <div class="stack" aria-hidden="true">
+        <img src="images/produk/dubai.jpg" alt="" onerror="this.classList.add('fb')">
+        <img src="images/produk/pistachio.jpeg" alt="" onerror="this.classList.add('fb')">
+        <img src="images/produk/brownies.jpg" alt="" onerror="this.classList.add('fb')">
+        <div class="tag">Fresh<br>setiap<br>hari</div>
+      </div>
+    </div>
   </div>
-  <div class="stack" aria-hidden="true">
-   <img src="images/produk/dubai.jpg" alt="" onerror="this.classList.add('fb')">
-   <img src="images/produk/pistachio.jpeg" alt="" onerror="this.classList.add('fb')">
-   <img src="images/produk/brownies.jpg" alt="" onerror="this.classList.add('fb')">
-   <div class="tag">Fresh<br>setiap<br>hari</div>
-  </div>
- </div>
-</div>
-<div class="strip"><div class="wrap"><span>Tanpa pengawet</span><span>Bahan import dan lokal pilihan</span></div>
 
-<section id="produk">
- <div class="wrap">
-  <div class="head">
-   <h2>Pilih menu favoritmu</h2>
-   <div class="tools">
-    <input id="search" type="search" aria-label="Cari menu" placeholder="Cari menu...">
-    <select id="category" aria-label="Filter kategori"><option value="all">Semua kategori</option></select>
-    <select id="filter" aria-label="Filter tag"><option value="all">Semua tag</option><option value="best">Best Seller</option><option value="new">Baru</option></select>
-   </div>
+  <div class="strip">
+    <div class="wrap">
+      <span>Tanpa pengawet</span>
+      <span>Bahan import dan lokal pilihan</span>
+      <span>Dibuat fresh setiap hari</span>
+    </div>
   </div>
-  <p id="no-result" class="empty hidden">Menu tidak ditemukan. Coba kata kunci atau filter lain.</p>
-  <div id="list-products" class="grid"></div>
- </div>
-</section>
 
-<section id="tentang" class="about">
- <div class="wrap">
-  <div>
-   <h2>Setiap gigitan, satu momen kecil yang manis</h2>
-   <p>Bean'S Bake adalah rumah bagi aneka kue dan cookies premium yang dibuat sepenuh hati. Kami memakai bahan pilihan, resep terbaik, dan proses yang higienis supaya rasanya konsisten, lembut, dan bikin nagih.</p>
-   <p>Setiap produk dibuat fresh setiap hari, tanpa pengawet, oleh tim yang berpengalaman. Cocok untuk camilan di rumah, hampers untuk orang tersayang, sampai acara kantor dan perayaan besar.</p>
-  </div>
-  <img src="images/bake.jpg" alt="Suasana dapur dan proses pembuatan kue Bean'S Bake" onerror="this.onerror=null;this.src='https://via.placeholder.com/600x400?text=Bean%27S+Bake'">
- </div>
-</section>
+  <section id="produk">
+    <div class="wrap">
+      <div class="head">
+        <h2>Pilih menu favoritmu</h2>
+        <div class="tools">
+          <input id="search" type="search" aria-label="Cari menu" placeholder="Cari menu...">
+          <select id="category" aria-label="Filter kategori"><option value="all">Semua kategori</option></select>
+          <select id="filter" aria-label="Filter tag">
+            <option value="all">Semua tag</option>
+            <option value="best">Best Seller</option>
+            <option value="new">Baru</option>
+          </select>
+        </div>
+      </div>
+      <p id="no-result" class="empty hidden">Menu tidak ditemukan. Coba kata kunci atau filter lain.</p>
+      <div id="list-products" class="grid"></div>
+    </div>
+  </section>
 
-<section>
- <div class="wrap">
-  <h2 style="font-size:clamp(28px,4vw,40px);font-weight:800">Cara bayar</h2>
-  <p style="color:var(--soft);margin-top:8px">Pesanan dikonfirmasi lewat chat WhatsApp, lalu bayar dengan salah satu cara ini.</p>
-  <div class="pay">
-   <div><h4>Transfer Bank dan E-Wallet</h4><p>Bayar lewat GoPay, OVO, DANA, ShopeePay, dan e-wallet lainnya. Nomor rekening dikirim setelah pesanan dikonfirmasi via WhatsApp.</p></div>
-   <div><h4>COD (Ambil Langsung)</h4><p>Bayar tunai saat ambil pesanan di lokasi Bean'S Bake.</p></div>
-  </div>
- </div>
-</section>
+  <section id="tentang" class="about">
+    <div class="wrap">
+      <div>
+        <h2>Setiap gigitan, satu momen kecil yang manis</h2>
+        <p>Bean'S Bake adalah rumah bagi aneka kue dan cookies premium yang dibuat sepenuh hati. Kami memakai bahan pilihan, resep terbaik, dan proses yang higienis supaya rasanya konsisten, lembut, dan bikin nagih.</p>
+        <p>Setiap produk dibuat fresh setiap hari, tanpa pengawet, oleh tim yang berpengalaman. Cocok untuk camilan di rumah, hampers untuk orang tersayang, sampai acara kantor dan perayaan besar.</p>
+      </div>
+      <img src="images/bake.jpg" alt="Suasana dapur dan proses pembuatan kue Bean'S Bake" onerror="this.onerror=null;this.src=FALLBACK">
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 class="title">Cara bayar</h2>
+      <p class="sub">Pesanan dikonfirmasi lewat chat WhatsApp, lalu bayar dengan salah satu cara ini.</p>
+      <div class="pay">
+        <div>
+          <h4>Transfer Bank dan E-Wallet</h4>
+          <p>Bayar lewat GoPay, OVO, DANA, ShopeePay, dan e-wallet lainnya. Nomor rekening dikirim setelah pesanan dikonfirmasi via WhatsApp.</p>
+        </div>
+        <div>
+          <h4>COD (Ambil Langsung)</h4>
+          <p>Bayar tunai saat ambil pesanan di lokasi Bean'S Bake.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer id="kontak">
- <div class="wrap">
-  <div><h4>Bean'S Bake</h4><p>Perumahan Puri Delta Angsana blok BE 07<br>Buka: 08.00 - 18.00</p></div>
-  <div><h4>Cara pesan</h4><p>Pilih produk, tambah ke keranjang, isi form checkout, lalu konfirmasi via WhatsApp.</p></div>
-  <div><h4>Kontak</h4><p>WA: <a href="https://wa.me/6285123615246" target="_blank" rel="noopener noreferrer">+62 851-2361-5246</a></p></div>
-  <div><h4>Ikuti kami</h4>
-   <div class="soc">
-    <a href="https://instagram.com/bakery.auz" target="_blank" rel="noopener noreferrer" aria-label="Instagram Bean'S Bake"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2C4.2 2 2 4.2 2 7v10c0 2.8 2.2 5 5 5h10c2.8 0 5-2.2 5-5V7c0-2.8-2.2-5-5-5H7zm10 2c1.700 0 3 1.300 3 3v10c0 1.700-1.300 3-3 3H7c-1.700 0-3-1.300-3-3V7c0-1.700 1.300-3 3-3h10zm-5 3c-2.800 0-5 2.200-5 5s2.200 5 5 5 5-2.200 5-5-2.200-5-5-5zm0 2c1.700 0 3 1.300 3 3s-1.300 3-3 3-3-1.300-3-3 1.300-3 3-3zm4.500-.8c-.4 0-.8.300-.8.800s.300.800.800.800.800-.300.800-.800-.400-.800-.800-.800z"/></svg></a>
-    <a href="https://tiktok.com/@bakery.auzz" target="_blank" rel="noopener noreferrer" aria-label="TikTok Bean'S Bake"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.750 2h3.190c.220 1.600 1.390 2.940 2.950 3.360v3.200c-1.170-.030-2.290-.370-3.250-.980v6.420c0 3.200-2.600 5.800-5.800 5.800S4 17.200 4 14s2.600-5.800 5.800-5.800c.330 0 .650.030.960.100v3.300c-.300-.120-.630-.180-.960-.180-1.340 0-2.430 1.100-2.430 2.460s1.100 2.460 2.430 2.460 2.430-1.100 2.430-2.460V2z"/></svg></a>
-   </div>
+  <div class="wrap">
+    <div><h4>Bean'S Bake</h4><p>Perumahan Puri Delta Angsana blok BE 07<br>Buka: 08.00 - 18.00</p></div>
+    <div><h4>Cara pesan</h4><p>Pilih produk, tambah ke keranjang, isi form checkout, lalu konfirmasi via WhatsApp.</p></div>
+    <div><h4>Kontak</h4><p>WA: <a href="https://wa.me/6285123615246" target="_blank" rel="noopener noreferrer">+62 851-2361-5246</a></p></div>
+    <div>
+      <h4>Ikuti kami</h4>
+      <div class="soc">
+        <a href="https://instagram.com/bakery.auz" target="_blank" rel="noopener noreferrer" aria-label="Instagram Bean'S Bake">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2C4.2 2 2 4.2 2 7v10c0 2.8 2.2 5 5 5h10c2.8 0 5-2.2 5-5V7c0-2.8-2.2-5-5-5H7zm10 2c1.7 0 3 1.3 3 3v10c0 1.7-1.3 3-3 3H7c-1.7 0-3-1.3-3-3V7c0-1.7 1.3-3 3-3h10zm-5 3c-2.8 0-5 2.2-5 5s2.2 5 5 5 5-2.2 5-5-2.2-5-5-5zm0 2c1.7 0 3 1.3 3 3s-1.3 3-3 3-3-1.3-3-3 1.3-3 3-3zm4.5-.8c-.4 0-.8.3-.8.8s.3.8.8.8.8-.3.8-.8-.4-.8-.8-.8z"/></svg>
+        </a>
+        <a href="https://tiktok.com/@bakery.auzz" target="_blank" rel="noopener noreferrer" aria-label="TikTok Bean'S Bake">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.75 2h3.19c.22 1.6 1.39 2.94 2.95 3.36v3.2c-1.17-.03-2.29-.37-3.25-.98v6.42c0 3.2-2.6 5.8-5.8 5.8S4 17.2 4 14s2.6-5.8 5.8-5.8c.33 0 .65.03.96.1v3.3c-.3-.12-.63-.18-.96-.18-1.34 0-2.43 1.1-2.43 2.46s1.1 2.46 2.43 2.46 2.43-1.1 2.43-2.46V2z"/></svg>
+        </a>
+      </div>
+    </div>
   </div>
- </div>
- <div class="copy">© 2026 Bean'S Bake</div>
+  <div class="copy">© 2026 Bean'S Bake</div>
 </footer>
 
-<button class="btn berry fab" id="fab">Lihat keranjang</button>
+<button class="btn gold fab" id="fab">Lihat keranjang</button>
 <div class="scrim" id="scrim"></div>
+
 <aside class="drawer" id="cart-drawer" role="dialog" aria-label="Keranjang belanja">
- <div class="top"><h4>Keranjang</h4><button class="x" id="close-cart" aria-label="Tutup keranjang">✕</button></div>
- <div id="cart-items"></div>
- <div class="bot"><div class="total"><span>Total</span><span id="cart-total">Rp0</span></div><button class="btn berry" id="checkout-btn" style="width:100%">Checkout</button></div>
+  <div class="top"><h4>Keranjang</h4><button class="x" id="close-cart" aria-label="Tutup keranjang">✕</button></div>
+  <div id="cart-items"></div>
+  <div class="bot">
+    <div class="total"><span>Total</span><span id="cart-total">Rp0</span></div>
+    <button class="btn gold" id="checkout-btn" style="width:100%">Checkout</button>
+  </div>
 </aside>
 
 <div class="modal" id="modal-checkout" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
- <div class="sheet"><div class="in">
-  <div style="display:flex;justify-content:space-between;align-items:center"><h3 id="checkout-title">Form checkout</h3><button class="x" id="close-checkout" aria-label="Tutup form checkout">✕</button></div>
-  <form id="checkout-form" novalidate>
-   <label for="cf-name">Nama</label><input id="cf-name" name="name" required>
-   <label for="cf-address">Alamat</label><textarea id="cf-address" name="address" rows="2" required></textarea>
-   <div class="two">
-    <div><label for="cf-city">Kota</label><input id="cf-city" name="city" required></div>
-    <div><label for="cf-phone">No. HP (WA)</label><input id="cf-phone" name="phone" type="tel" required pattern="^(\+62|62|0)8[0-9]{8,12}$" title="Contoh: 081234567890" placeholder="08xxxxxxxxxx"><p id="phone-error" class="err hidden">Format nomor HP tidak valid.</p></div>
-   </div>
-   <div class="acts"><button type="submit" class="btn berry">Konfirmasi dan kirim WA</button><button type="button" id="cancel-checkout" class="btn ghost">Batal</button></div>
-  </form>
- </div></div>
+  <div class="sheet"><div class="in">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h3 id="checkout-title">Form checkout</h3>
+      <button class="x" id="close-checkout" aria-label="Tutup form checkout">✕</button>
+    </div>
+    <form id="checkout-form" novalidate>
+      <label for="cf-name">Nama</label>
+      <input id="cf-name" name="name" required>
+      <label for="cf-address">Alamat</label>
+      <textarea id="cf-address" name="address" rows="2" required></textarea>
+      <div class="two">
+        <div><label for="cf-city">Kota</label><input id="cf-city" name="city" required></div>
+        <div>
+          <label for="cf-phone">No. HP (WA)</label>
+          <input id="cf-phone" name="phone" type="tel" required pattern="^(\+62|62|0)8[0-9]{8,12}$" title="Contoh: 081234567890" placeholder="08xxxxxxxxxx">
+          <p id="phone-error" class="err hidden">Format nomor HP tidak valid.</p>
+        </div>
+      </div>
+      <div class="acts">
+        <button type="submit" class="btn gold">Konfirmasi dan kirim WA</button>
+        <button type="button" id="cancel-checkout" class="btn ghost">Batal</button>
+      </div>
+    </form>
+  </div></div>
 </div>
 
 <div class="modal" id="modal-detail" role="dialog" aria-modal="true" aria-labelledby="d-title">
- <div class="sheet">
-  <img id="d-img" src="" alt="">
-  <div class="in">
-   <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><h3 id="d-title"></h3><button class="x" id="close-detail" aria-label="Tutup detail produk">✕</button></div>
-   <p id="d-desc" style="color:var(--soft);margin-top:8px"></p>
-   <div class="row" style="margin-top:18px"><span class="price" id="d-price"></span><button class="btn berry" id="d-add">Tambah ke keranjang</button></div>
+  <div class="sheet">
+    <img id="d-img" src="" alt="">
+    <div class="in">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
+        <h3 id="d-title"></h3>
+        <button class="x" id="close-detail" aria-label="Tutup detail produk">✕</button>
+      </div>
+      <p id="d-desc" style="color:var(--cream-2);margin-top:8px"></p>
+      <div class="row" style="margin-top:18px">
+        <span class="price" id="d-price"></span>
+        <button class="btn gold" id="d-add">Tambah ke keranjang</button>
+      </div>
+    </div>
   </div>
- </div>
 </div>
 
 <script>
-const WA_NUMBER="6285123615246";
-const D="images/produk/";
+const WA_NUMBER = "6285123615246";
+const IMG_DIR = "images/produk/";
+
+// Gambar cadangan (tanpa internet) kalau file gambar tidak ditemukan
+const FALLBACK = "data:image/svg+xml," + encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300"><rect width="400" height="300" fill="#f1dfc6"/>' +
+  '<text x="200" y="165" font-size="72" text-anchor="middle">🍪</text></svg>'
+);
+
 // [nama, harga, gambar, tag, kategori, deskripsi]
-const PRODUCTS=[
-["Dubai Chewy Cookie",20000,"dubai.jpg","new","Dubai","Chewy cookie premium dengan tekstur lembut dan rasa khas ala Dubai."],
-["Dubai Chewy Cookie Dancow", 22000, "dancow.jpeg", "new", "Dancow", "Chewy cookie dengan tekstur luar yang sedikit renyah dan bagian dalam yang lembut. Dipadukan dengan cita rasa susu Dancow yang creamy dan manis, cocok untuk camilan spesial."]
-["Scoopable Cookie Choco Pistachio",12000,"pistachio.jpeg","new","Cookies","Scoopable Cookie Choco Pistachio Tanpa Kunafa."],
-["Scoopable Classic Original",12000,"classic og.jpeg","new","Cookies","Scoopable Cookie Classic Original Feeling Dark Choco."],
-["Scoopable Cookie Velvet",12000,"keju.jpeg","new","Cookies","Scoopable Cookie Velvet Feeling Cheese."],
-["Bundling Package",30000,"bundling.jpeg","new","Bundling","1 Dubai Chewy Cookie dan 1 Scoopable Cookie Varian Classic Original."],
-["Oreo Cookie",10000,"oreo.jpg","best","Cookies","Renyah dengan lelehan cokelat premium."],
-["Matcha Cheese Cookies",10000,"matcha.jpg","new","Cookies","Lembut dengan cream cheese."],
-["Matcha Choco Cookies",10000,"choco.jpg","","Cookies","Aroma matcha lembut dengan chocolate."],
-["Matcha Choco Cheese Cookies",15000,"cookiekejucoklat.jpeg","","Cookies","Aroma matcha lembut dengan chocolate cheese."],
-["Double Choco",10000,"doble.jpg","best","Cookies","Cokelat intens untuk pecinta cokelat."],
-["Monster Cookies",10000,"monster.jpg","","Cookies","Cokelat intens untuk pecinta cokelat."],
-["Red Cookies Cheese",10000,"redcheese.jpg","best","Cookies","Cokelat intens untuk pecinta cokelat."],
-["Red Cookies Choco Cheese",15000,"chococheesred.jpg","best","Cookies","Cokelat intens untuk pecinta cokelat."],
-["Red Cookies",10000,"redcookies.jpg","","Cookies","Cokelat intens untuk pecinta cokelat."],
-["Original Cookies",10000,"og.jpg","","Cookies","Cita rasa klasik yang disukai semua orang."],
-["Brownies",50000,"brownies.jpg","best","Brownies","Brownies fudgy lembut premium."],
-["Brownies Bites Size L",20000,"bites.jpg","best","Brownies","Porsi lebih besar, lebih puas."],
-["The Premium OG Soft Cookie",25000,"the premium og soft cookie.jpeg","new","The Premium","Soft cookie premium dengan tekstur lembut dan rasa original yang kaya."],
-["The Premium S'mores Soft Cookie",35000,"The Premium S'mores soft cookie.jpeg","new","The Premium","Soft cookie premium dengan rasa s'mores yang manis dan smoky."],
-["Dubai Chewy Bites",30000,"Dubai Cehewy Bites.jpeg","new","Dubai","Versi bites dari Dubai Chewy Cookie, pas untuk camilan santai."],
-["Little Classic Soft Cookie",20000,"little classic soft cookie.jpeg","new","Dubai","Soft cookie klasik dalam ukuran mini."],
-["Little Z Soft Cookie",25000,"little z soft cookie.jpeg","new","Dubai","Soft cookie mini dengan cita rasa signature Bean'S Bake."],
-["Little Rich Soft Cookie",30000,"little rich soft cookie.jpeg","new","Dubai","Soft cookie mini dengan rasa yang lebih kaya dan intens."],
-["Gabin Ice Cream",13000,"gabin.jpeg","new","Dubai","Es krim creamy yang diapit biskuit gabin renyah. Dingin, manis, dan pas untuk camilan santai."],
-["Brownie Pistachio",20000,"brownies kunafa.jpeg","new","Dubai","Brownies fudgy dengan topping pistachio yang gurih. Cokelatnya pekat dan lembut, pas untuk pecinta cokelat dan pistachio."]
-["Milo Puddle Brownie", 17000, "brownies milo.jpeg", "new", "Milo", "Brownies fudgy dengan lelehan Milo yang nikmat, tekstur lembut dan rasa cokelat yang pekat. Cocok untuk pecinta cokelat."],
-["Milo Puddle Ice Cream Brownie", 22000, "brownies eskrim.jpeg", "new", "Milo", "Brownies fudgy dengan lelehan Milo yang nikmat, disajikan dengan ice cream yang creamy dan menyegarkan. Perpaduan sempurna untuk pencinta dessert."]
-].map((a,i)=>({id:i+1,name:a[0],price:a[1],img:D+a[2],tags:a[3]?[a[3]]:[],category:a[4],desc:a[5]}));
+const PRODUCTS = [
+  ["Dubai Chewy Cookie", 20000, "dubai.jpg", "new", "Dubai", "Chewy cookie premium dengan tekstur lembut dan rasa khas ala Dubai."],
+  ["Dubai Chewy Cookie Dancow", 22000, "dancow.jpeg", "new", "Dancow", "Chewy cookie dengan tekstur luar yang sedikit renyah dan bagian dalam yang lembut. Dipadukan dengan cita rasa susu Dancow yang creamy dan manis, cocok untuk camilan spesial."],
+  ["Scoopable Cookie Choco Pistachio", 12000, "pistachio.jpeg", "new", "Cookies", "Scoopable Cookie Choco Pistachio Tanpa Kunafa."],
+  ["Scoopable Classic Original", 12000, "classic og.jpeg", "new", "Cookies", "Scoopable Cookie Classic Original Feeling Dark Choco."],
+  ["Scoopable Cookie Velvet", 12000, "keju.jpeg", "new", "Cookies", "Scoopable Cookie Velvet Feeling Cheese."],
+  ["Bundling Package", 30000, "bundling.jpeg", "new", "Bundling", "1 Dubai Chewy Cookie dan 1 Scoopable Cookie Varian Classic Original."],
+  ["Oreo Cookie", 10000, "oreo.jpg", "best", "Cookies", "Renyah dengan lelehan cokelat premium."],
+  ["Matcha Cheese Cookies", 10000, "matcha.jpg", "new", "Cookies", "Lembut dengan cream cheese."],
+  ["Matcha Choco Cookies", 10000, "choco.jpg", "", "Cookies", "Aroma matcha lembut dengan chocolate."],
+  ["Matcha Choco Cheese Cookies", 15000, "cookiekejucoklat.jpeg", "", "Cookies", "Aroma matcha lembut dengan chocolate cheese."],
+  ["Double Choco", 10000, "doble.jpg", "best", "Cookies", "Cokelat intens untuk pecinta cokelat."],
+  ["Monster Cookies", 10000, "monster.jpg", "", "Cookies", "Cokelat intens untuk pecinta cokelat."],
+  ["Red Cookies Cheese", 10000, "redcheese.jpg", "best", "Cookies", "Cokelat intens untuk pecinta cokelat."],
+  ["Red Cookies Choco Cheese", 15000, "chococheesred.jpg", "best", "Cookies", "Cokelat intens untuk pecinta cokelat."],
+  ["Red Cookies", 10000, "redcookies.jpg", "", "Cookies", "Cokelat intens untuk pecinta cokelat."],
+  ["Original Cookies", 10000, "og.jpg", "", "Cookies", "Cita rasa klasik yang disukai semua orang."],
+  ["Brownies", 50000, "brownies.jpg", "best", "Brownies", "Brownies fudgy lembut premium."],
+  ["Brownies Bites Size L", 20000, "bites.jpg", "best", "Brownies", "Porsi lebih besar, lebih puas."],
+  ["The Premium OG Soft Cookie", 25000, "the premium og soft cookie.jpeg", "new", "The Premium", "Soft cookie premium dengan tekstur lembut dan rasa original yang kaya."],
+  ["The Premium S'mores Soft Cookie", 35000, "The Premium S'mores soft cookie.jpeg", "new", "The Premium", "Soft cookie premium dengan rasa s'mores yang manis dan smoky."],
+  ["Dubai Chewy Bites", 30000, "Dubai Cehewy Bites.jpeg", "new", "Dubai", "Versi bites dari Dubai Chewy Cookie, pas untuk camilan santai."],
+  ["Little Classic Soft Cookie", 20000, "little classic soft cookie.jpeg", "new", "Dubai", "Soft cookie klasik dalam ukuran mini."],
+  ["Little Z Soft Cookie", 25000, "little z soft cookie.jpeg", "new", "Dubai", "Soft cookie mini dengan cita rasa signature Bean'S Bake."],
+  ["Little Rich Soft Cookie", 30000, "little rich soft cookie.jpeg", "new", "Dubai", "Soft cookie mini dengan rasa yang lebih kaya dan intens."],
+  ["Gabin Ice Cream", 13000, "gabin.jpeg", "new", "Dubai", "Es krim creamy yang diapit biskuit gabin renyah. Dingin, manis, dan pas untuk camilan santai."],
+  ["Brownie Pistachio", 20000, "brownies kunafa.jpeg", "new", "Dubai", "Brownies fudgy dengan topping pistachio yang gurih. Cokelatnya pekat dan lembut, pas untuk pecinta cokelat dan pistachio."],
+  ["Milo Puddle Brownie", 17000, "brownies milo.jpeg", "new", "Milo", "Brownies fudgy dengan lelehan Milo yang nikmat, tekstur lembut dan rasa cokelat yang pekat. Cocok untuk pecinta cokelat."],
+  ["Milo Puddle Ice Cream Brownie", 22000, "brownies eskrim.jpeg", "new", "Milo", "Brownies fudgy dengan lelehan Milo yang nikmat, disajikan dengan ice cream yang creamy dan menyegarkan. Perpaduan sempurna untuk pencinta dessert."]
+].map(([name, price, img, tag, category, desc], i) => ({
+  id: i + 1, name, price, img: IMG_DIR + img, tags: tag ? [tag] : [], category, desc
+}));
 
-const $=id=>document.getElementById(id);
-const esc=s=>{const d=document.createElement("div");d.textContent=s;return d.innerHTML};
-const rupiah=n=>"Rp"+n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,".");
-const src=p=>esc(encodeURI(p.img));
-const FB=`onerror="this.onerror=null;this.src='https://via.placeholder.com/300x220?text=Bean%27S+Bake';this.classList.add('fb')"`;
-let cart=[];
-const loadCart=()=>{try{cart=JSON.parse(localStorage.getItem("beansbake_cart"))||[]}catch(e){cart=[]}};
-const saveCart=()=>{try{localStorage.setItem("beansbake_cart",JSON.stringify(cart))}catch(e){}};
+/* ---------- Helper ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => { const d = document.createElement("div"); d.textContent = s; return d.innerHTML; };
+const rupiah = n => "Rp" + n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+const imgSrc = p => esc(encodeURI(p.img));
+const FB = `onerror="this.onerror=null;this.src=FALLBACK;this.classList.add('fb')"`;
 
-/* ---------- menu ---------- */
-[...new Set(PRODUCTS.map(p=>p.category))].sort().forEach(c=>{const o=document.createElement("option");o.value=o.textContent=c;$("category").appendChild(o)});
+let cart = [];
+const loadCart = () => { try { cart = JSON.parse(localStorage.getItem("beansbake_cart")) || []; } catch (e) { cart = []; } };
+const saveCart = () => { try { localStorage.setItem("beansbake_cart", JSON.stringify(cart)); } catch (e) {} };
 
-function renderProducts(){
- const tag=$("filter").value,cat=$("category").value,q=$("search").value.trim().toLowerCase();
- const list=PRODUCTS.filter(p=>(tag==="all"||p.tags.includes(tag))&&(cat==="all"||p.category===cat)&&(!q||p.name.toLowerCase().includes(q)));
- $("no-result").classList.toggle("hidden",list.length>0);
- $("list-products").innerHTML=list.map(p=>{
-  const b=p.tags.map(t=>`<span class="badge ${t}">${t==="best"?"Best Seller":"Baru"}</span>`).join("");
-  return `<article class="card">
-   <div class="ph" data-detail="${p.id}"><img src="${src(p)}" alt="${esc(p.name)}" loading="lazy" ${FB}>${b}</div>
-   <div class="body"><small>${esc(p.category)}</small><h4>${esc(p.name)}</h4><p>${esc(p.desc)}</p>
-    <div class="row"><span class="price">${rupiah(p.price)}</span>
-     <span><button class="btn ghost sm" data-detail="${p.id}">Detail</button> <button class="btn berry sm" data-add="${p.id}">Tambah</button></span></div></div>
-  </article>`}).join("");
-}
-$("list-products").addEventListener("click",e=>{
- const a=e.target.closest("[data-add]"),d=e.target.closest("[data-detail]");
- if(a)addToCart(+a.dataset.add);else if(d)showDetail(+d.dataset.detail);
-});
-["filter","category"].forEach(i=>$(i).addEventListener("change",renderProducts));
-$("search").addEventListener("input",renderProducts);
-
-/* ---------- modal ---------- */
-let lastFocus=null;
-function openModal(m){lastFocus=document.activeElement;m.classList.add("on");(m.querySelector("input,textarea,button"))?.focus();document.addEventListener("keydown",keys)}
-function closeModal(m){m.classList.remove("on");document.removeEventListener("keydown",keys);lastFocus&&lastFocus.focus()}
-function keys(e){
- const m=document.querySelector(".modal.on");if(!m)return;
- if(e.key==="Escape"){closeModal(m);return}
- if(e.key!=="Tab")return;
- const f=m.querySelectorAll("button,[href],input,select,textarea"),a=f[0],z=f[f.length-1];
- if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}
- else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}
-}
-let detailId=null;
-function showDetail(id){
- const p=PRODUCTS.find(x=>x.id===id);if(!p)return;detailId=id;
- const i=$("d-img");i.classList.remove("fb");i.onerror=()=>{i.onerror=null;i.src="https://via.placeholder.com/400x240?text=Bean%27S+Bake"};
- i.src=encodeURI(p.img);i.alt=p.name;
- $("d-title").textContent=p.name;$("d-desc").textContent=p.desc;$("d-price").textContent=rupiah(p.price);
- openModal($("modal-detail"));
-}
-$("d-add").onclick=()=>{if(detailId!==null)addToCart(detailId);closeModal($("modal-detail"))};
-$("close-detail").onclick=()=>closeModal($("modal-detail"));
-
-/* ---------- cart ---------- */
-function addToCart(id){const f=cart.find(c=>c.id===id);f?f.qty++:cart.push({id,qty:1});saveCart();updateCartUI()}
-function changeQty(id,n){const it=cart.find(c=>c.id===id);if(!it)return;it.qty+=n;if(it.qty<=0)cart=cart.filter(c=>c.id!==id);saveCart();updateCartUI()}
-function removeItem(id){cart=cart.filter(c=>c.id!==id);saveCart();updateCartUI()}
-function toggleCart(open){$("cart-drawer").classList.toggle("open",open);$("scrim").classList.toggle("on",open)}
-
-function updateCartUI(){
- const count=cart.reduce((s,i)=>s+i.qty,0);let total=0;
- $("cart-count").textContent=count;
- $("cart-items").innerHTML=cart.length?cart.map(ci=>{
-  const p=PRODUCTS.find(x=>x.id===ci.id);if(!p)return"";total+=p.price*ci.qty;
-  return `<div class="ci"><img src="${src(p)}" alt="${esc(p.name)}" ${FB}><div>
-   <div class="n">${esc(p.name)}</div><div class="s">${rupiah(p.price)} x ${ci.qty}</div>
-   <div class="qty"><button data-dec="${ci.id}" aria-label="Kurangi jumlah ${esc(p.name)}">-</button><button data-inc="${ci.id}" aria-label="Tambah jumlah ${esc(p.name)}">+</button><button data-del="${ci.id}" aria-label="Hapus ${esc(p.name)} dari keranjang">Hapus</button></div></div></div>`}).join("")
-  :`<p class="none">Keranjang masih kosong. Pilih menu dulu, ya.</p>`;
- $("cart-total").textContent=rupiah(total);
- $("fab").textContent=`Lihat keranjang (${count}) - ${rupiah(total)}`;
- $("fab").classList.toggle("show",count>0&&!$("cart-drawer").classList.contains("open"));
-}
-$("cart-items").addEventListener("click",e=>{
- const b=e.target.closest("button");if(!b)return;
- if(b.dataset.dec)changeQty(+b.dataset.dec,-1);
- else if(b.dataset.inc)changeQty(+b.dataset.inc,1);
- else if(b.dataset.del)removeItem(+b.dataset.del);
-});
-const openCart=()=>{toggleCart(true);updateCartUI()},shutCart=()=>{toggleCart(false);updateCartUI()};
-$("btn-cart").onclick=openCart;$("fab").onclick=openCart;$("close-cart").onclick=shutCart;$("scrim").onclick=shutCart;
-
-/* ---------- checkout ---------- */
-const co=$("modal-checkout");
-$("checkout-btn").onclick=()=>{if(!cart.length)return alert("Keranjang masih kosong!");shutCart();openModal(co)};
-$("close-checkout").onclick=$("cancel-checkout").onclick=()=>closeModal(co);
-$("checkout-form").addEventListener("submit",e=>{
- e.preventDefault();
- const ph=$("cf-phone"),er=$("phone-error");
- if(!e.target.checkValidity()){er.classList.toggle("hidden",ph.validity.valid);e.target.reportValidity();return}
- er.classList.add("hidden");
- const f=new FormData(e.target);
- let t="Halo Bean'S Bake! Saya ingin memesan:\n\n";
- cart.forEach(c=>{const p=PRODUCTS.find(x=>x.id===c.id);if(p)t+=`• ${p.name} (${c.qty} pcs) — ${rupiah(p.price*c.qty)}\n`});
- t+=`\nTotal: ${$("cart-total").textContent}\n\nNama: ${f.get("name")}\nAlamat: ${f.get("address")}, ${f.get("city")}\nNo WA: ${f.get("phone")}`;
- window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(t)}`,"_blank","noopener,noreferrer");
- closeModal(co);cart=[];saveCart();updateCartUI();e.target.reset();
+/* ---------- Menu ---------- */
+[...new Set(PRODUCTS.map(p => p.category))].sort().forEach(c => {
+  const o = document.createElement("option");
+  o.value = o.textContent = c;
+  $("category").appendChild(o);
 });
 
-/* ---------- init ---------- */
-loadCart();renderProducts();updateCartUI();
+function renderProducts() {
+  const tag = $("filter").value, cat = $("category").value, q = $("search").value.trim().toLowerCase();
+  const list = PRODUCTS.filter(p =>
+    (tag === "all" || p.tags.includes(tag)) &&
+    (cat === "all" || p.category === cat) &&
+    (!q || p.name.toLowerCase().includes(q))
+  );
+  $("no-result").classList.toggle("hidden", list.length > 0);
+  $("list-products").innerHTML = list.map(p => {
+    const badges = p.tags.map(t => `<span class="badge ${t}">${t === "best" ? "Best Seller" : "Baru"}</span>`).join("");
+    return `<article class="card">
+      <div class="ph" data-detail="${p.id}"><img src="${imgSrc(p)}" alt="${esc(p.name)}" loading="lazy" ${FB}>${badges}</div>
+      <div class="body">
+        <small>${esc(p.category)}</small>
+        <h4>${esc(p.name)}</h4>
+        <p>${esc(p.desc)}</p>
+        <div class="row">
+          <span class="price">${rupiah(p.price)}</span>
+          <span><button class="btn ghost sm" data-detail="${p.id}">Detail</button> <button class="btn gold sm" data-add="${p.id}">Tambah</button></span>
+        </div>
+      </div>
+    </article>`;
+  }).join("");
+}
+
+$("list-products").addEventListener("click", e => {
+  const add = e.target.closest("[data-add]"), det = e.target.closest("[data-detail]");
+  if (add) addToCart(+add.dataset.add);
+  else if (det) showDetail(+det.dataset.detail);
+});
+["filter", "category"].forEach(id => $(id).addEventListener("change", renderProducts));
+$("search").addEventListener("input", renderProducts);
+
+/* ---------- Modal ---------- */
+let lastFocus = null;
+
+function openModal(m) {
+  lastFocus = document.activeElement;
+  m.classList.add("on");
+  m.querySelector("input,textarea,button")?.focus();
+  document.addEventListener("keydown", onKeys);
+}
+function closeModal(m) {
+  m.classList.remove("on");
+  document.removeEventListener("keydown", onKeys);
+  lastFocus && lastFocus.focus();
+}
+function onKeys(e) {
+  const m = document.querySelector(".modal.on");
+  if (!m) return;
+  if (e.key === "Escape") { closeModal(m); return; }
+  if (e.key !== "Tab") return;
+  const f = m.querySelectorAll("button,[href],input,select,textarea"), first = f[0], last = f[f.length - 1];
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+}
+
+let detailId = null;
+function showDetail(id) {
+  const p = PRODUCTS.find(x => x.id === id);
+  if (!p) return;
+  detailId = id;
+  const img = $("d-img");
+  img.onerror = () => { img.onerror = null; img.src = FALLBACK; };
+  img.src = encodeURI(p.img);
+  img.alt = p.name;
+  $("d-title").textContent = p.name;
+  $("d-desc").textContent = p.desc;
+  $("d-price").textContent = rupiah(p.price);
+  openModal($("modal-detail"));
+}
+$("d-add").onclick = () => { if (detailId !== null) addToCart(detailId); closeModal($("modal-detail")); };
+$("close-detail").onclick = () => closeModal($("modal-detail"));
+
+/* ---------- Keranjang ---------- */
+function addToCart(id) {
+  const found = cart.find(c => c.id === id);
+  found ? found.qty++ : cart.push({ id, qty: 1 });
+  saveCart(); updateCartUI();
+}
+function changeQty(id, n) {
+  const it = cart.find(c => c.id === id);
+  if (!it) return;
+  it.qty += n;
+  if (it.qty <= 0) cart = cart.filter(c => c.id !== id);
+  saveCart(); updateCartUI();
+}
+function removeItem(id) { cart = cart.filter(c => c.id !== id); saveCart(); updateCartUI(); }
+function toggleCart(open) {
+  $("cart-drawer").classList.toggle("open", open);
+  $("scrim").classList.toggle("on", open);
+}
+
+function updateCartUI() {
+  const count = cart.reduce((s, i) => s + i.qty, 0);
+  let total = 0;
+  $("cart-count").textContent = count;
+  $("cart-items").innerHTML = cart.length
+    ? cart.map(ci => {
+        const p = PRODUCTS.find(x => x.id === ci.id);
+        if (!p) return "";
+        total += p.price * ci.qty;
+        return `<div class="ci">
+          <img src="${imgSrc(p)}" alt="${esc(p.name)}" ${FB}>
+          <div>
+            <div class="n">${esc(p.name)}</div>
+            <div class="s">${rupiah(p.price)} x ${ci.qty}</div>
+            <div class="qty">
+              <button data-dec="${ci.id}" aria-label="Kurangi jumlah ${esc(p.name)}">-</button>
+              <button data-inc="${ci.id}" aria-label="Tambah jumlah ${esc(p.name)}">+</button>
+              <button data-del="${ci.id}" aria-label="Hapus ${esc(p.name)} dari keranjang">Hapus</button>
+            </div>
+          </div>
+        </div>`;
+      }).join("")
+    : `<p class="none">Keranjang masih kosong. Pilih menu dulu, ya.</p>`;
+  $("cart-total").textContent = rupiah(total);
+  $("fab").textContent = `Lihat keranjang (${count}) - ${rupiah(total)}`;
+  $("fab").classList.toggle("show", count > 0 && !$("cart-drawer").classList.contains("open"));
+}
+
+$("cart-items").addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  if (b.dataset.dec) changeQty(+b.dataset.dec, -1);
+  else if (b.dataset.inc) changeQty(+b.dataset.inc, 1);
+  else if (b.dataset.del) removeItem(+b.dataset.del);
+});
+
+const openCart = () => { toggleCart(true); updateCartUI(); };
+const shutCart = () => { toggleCart(false); updateCartUI(); };
+$("btn-cart").onclick = openCart;
+$("fab").onclick = openCart;
+$("close-cart").onclick = shutCart;
+$("scrim").onclick = shutCart;
+
+/* ---------- Checkout ---------- */
+const checkoutModal = $("modal-checkout");
+
+$("checkout-btn").onclick = () => {
+  if (!cart.length) return alert("Keranjang masih kosong!");
+  shutCart();
+  openModal(checkoutModal);
+};
+$("close-checkout").onclick = $("cancel-checkout").onclick = () => closeModal(checkoutModal);
+
+$("checkout-form").addEventListener("submit", e => {
+  e.preventDefault();
+  const phone = $("cf-phone"), err = $("phone-error");
+  if (!e.target.checkValidity()) {
+    err.classList.toggle("hidden", phone.validity.valid);
+    e.target.reportValidity();
+    return;
+  }
+  err.classList.add("hidden");
+
+  const f = new FormData(e.target);
+  let text = "Halo Bean'S Bake! Saya ingin memesan:\n\n";
+  cart.forEach(c => {
+    const p = PRODUCTS.find(x => x.id === c.id);
+    if (p) text += `• ${p.name} (${c.qty} pcs) — ${rupiah(p.price * c.qty)}\n`;
+  });
+  text += `\nTotal: ${$("cart-total").textContent}\n\nNama: ${f.get("name")}\nAlamat: ${f.get("address")}, ${f.get("city")}\nNo WA: ${f.get("phone")}`;
+
+  window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
+  closeModal(checkoutModal);
+  cart = [];
+  saveCart(); updateCartUI();
+  e.target.reset();
+});
+
+/* ---------- Mulai ---------- */
+loadCart();
+renderProducts();
+updateCartUI();
 </script>
 </body>
 </html>
