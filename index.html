@@ -446,16 +446,16 @@ const FALLBACK = "data:image/svg+xml," + encodeURIComponent(
 
 // [nama, harga, gambar, tag, kategori, deskripsi]
 const PRODUCTS = [
-  ["Dubai Chewy Cookie", 20000, "dubai.jpg", "new", "Dubai", "Chewy cookie premium dengan tekstur lembut dan rasa khas ala Dubai."],
+  ["Dubai Chewy Cookie", 20000, "dubai.jpg", "best", "Dubai", "Chewy cookie premium dengan tekstur lembut dan rasa khas ala Dubai."],
   ["Dubai Chewy Cookie Dancow", 22000, "dancow.jpeg", "new", "Dancow", "Chewy cookie dengan tekstur luar yang sedikit renyah dan bagian dalam yang lembut. Dipadukan dengan cita rasa susu Dancow yang creamy dan manis, cocok untuk camilan spesial."],
-  ["Scoopable Cookie Choco Pistachio", 12000, "pistachio.jpeg", "new", "Cookies", "Scoopable Cookie Choco Pistachio Tanpa Kunafa."],
-  ["Scoopable Classic Original", 12000, "classic og.jpeg", "new", "Cookies", "Scoopable Cookie Classic Original Feeling Dark Choco."],
-  ["Scoopable Cookie Velvet", 12000, "keju.jpeg", "new", "Cookies", "Scoopable Cookie Velvet Feeling Cheese."],
-  ["Bundling Package", 30000, "bundling.jpeg", "new", "Bundling", "1 Dubai Chewy Cookie dan 1 Scoopable Cookie Varian Classic Original."],
+  ["Scoopable Cookie Choco Pistachio", 12000, "pistachio.jpeg", "best", "Cookies", "Scoopable Cookie Choco Pistachio Tanpa Kunafa."],
+  ["Scoopable Classic Original", 12000, "classic og.jpeg", "", "Cookies", "Scoopable Cookie Classic Original Feeling Dark Choco."],
+  ["Scoopable Cookie Velvet", 12000, "keju.jpeg", "", "Cookies", "Scoopable Cookie Velvet Feeling Cheese."],
+  ["Bundling Package", 30000, "bundling.jpeg", "best", "Bundling", "1 Dubai Chewy Cookie dan 1 Scoopable Cookie Varian Classic Original."],
   ["Oreo Cookie", 10000, "oreo.jpg", "best", "Cookies", "Renyah dengan lelehan cokelat premium."],
   ["Matcha Cheese Cookies", 10000, "matcha.jpg", "new", "Cookies", "Lembut dengan cream cheese."],
   ["Matcha Choco Cookies", 10000, "choco.jpg", "", "Cookies", "Aroma matcha lembut dengan chocolate."],
-  ["Matcha Choco Cheese Cookies", 15000, "cookiekejucoklat.jpeg", "", "Cookies", "Aroma matcha lembut dengan chocolate cheese."],
+  ["Matcha Choco Cheese Cookies", 15000, "cookiekejucoklat.jpeg", "best", "Cookies", "Aroma matcha lembut dengan chocolate cheese."],
   ["Double Choco", 10000, "doble.jpg", "best", "Cookies", "Cokelat intens untuk pecinta cokelat."],
   ["Monster Cookies", 10000, "monster.jpg", "", "Cookies", "Cokelat intens untuk pecinta cokelat."],
   ["Red Cookies Cheese", 10000, "redcheese.jpg", "best", "Cookies", "Cokelat intens untuk pecinta cokelat."],
@@ -463,17 +463,17 @@ const PRODUCTS = [
   ["Red Cookies", 10000, "redcookies.jpg", "", "Cookies", "Cokelat intens untuk pecinta cokelat."],
   ["Original Cookies", 10000, "og.jpg", "", "Cookies", "Cita rasa klasik yang disukai semua orang."],
   ["Brownies", 50000, "brownies.jpg", "best", "Brownies", "Brownies fudgy lembut premium."],
-  ["Brownies Bites Size L", 20000, "bites.jpg", "best", "Brownies", "Porsi lebih besar, lebih puas."],
-  ["The Premium OG Soft Cookie", 25000, "the premium og soft cookie.jpeg", "new", "The Premium", "Soft cookie premium dengan tekstur lembut dan rasa original yang kaya."],
-  ["The Premium S'mores Soft Cookie", 35000, "The Premium S'mores soft cookie.jpeg", "new", "The Premium", "Soft cookie premium dengan rasa s'mores yang manis dan smoky."],
-  ["Dubai Chewy Bites", 30000, "Dubai Cehewy Bites.jpeg", "new", "Dubai", "Versi bites dari Dubai Chewy Cookie, pas untuk camilan santai."],
-  ["Little Classic Soft Cookie", 20000, "little classic soft cookie.jpeg", "new", "Dubai", "Soft cookie klasik dalam ukuran mini."],
-  ["Little Z Soft Cookie", 25000, "little z soft cookie.jpeg", "new", "Dubai", "Soft cookie mini dengan cita rasa signature Bean'S Bake."],
-  ["Little Rich Soft Cookie", 30000, "little rich soft cookie.jpeg", "new", "Dubai", "Soft cookie mini dengan rasa yang lebih kaya dan intens."],
-  ["Gabin Ice Cream", 13000, "gabin.jpeg", "new", "Dubai", "Es krim creamy yang diapit biskuit gabin renyah. Dingin, manis, dan pas untuk camilan santai."],
-  ["Brownie Pistachio", 20000, "brownies kunafa.jpeg", "new", "Dubai", "Brownies fudgy dengan topping pistachio yang gurih. Cokelatnya pekat dan lembut, pas untuk pecinta cokelat dan pistachio."],
-  ["Milo Puddle Brownie", 17000, "brownies milo.jpg", "new", "Milo", "Brownies fudgy dengan lelehan Milo yang nikmat, tekstur lembut dan rasa cokelat yang pekat. Cocok untuk pecinta cokelat."],
-  ["Milo Puddle Ice Cream Brownie", 22000, "brownies eskrim.jpg", "new", "Milo", "Brownies fudgy dengan lelehan Milo yang nikmat, disajikan dengan ice cream yang creamy dan menyegarkan. Perpaduan sempurna untuk pencinta dessert."]
+  ["Brownies Bites Size L", 20000, "bites.jpg", "", "Brownies", "Porsi lebih besar, lebih puas."],
+  ["The Premium OG Soft Cookie", 25000, "the premium og soft cookie.jpeg", "", "The Premium", "Soft cookie premium dengan tekstur lembut dan rasa original yang kaya."],
+  ["The Premium S'mores Soft Cookie", 35000, "The Premium S'mores soft cookie.jpeg", "", "The Premium", "Soft cookie premium dengan rasa s'mores yang manis dan smoky."],
+  ["Dubai Chewy Bites", 30000, "Dubai Cehewy Bites.jpeg", "", "Dubai", "Versi bites dari Dubai Chewy Cookie, pas untuk camilan santai."],
+  ["Little Classic Soft Cookie", 20000, "little classic soft cookie.jpeg", "", "Dubai", "Soft cookie klasik dalam ukuran mini."],
+  ["Little Z Soft Cookie", 25000, "little z soft cookie.jpeg", "", "Dubai", "Soft cookie mini dengan cita rasa signature Bean'S Bake."],
+  ["Little Rich Soft Cookie", 30000, "little rich soft cookie.jpeg", "", "Dubai", "Soft cookie mini dengan rasa yang lebih kaya dan intens."],
+  ["Gabin Ice Cream", 13000, "gabin.jpeg", "best", "Dubai", "Es krim creamy yang diapit biskuit gabin renyah. Dingin, manis, dan pas untuk camilan santai."],
+  ["Brownie Pistachio", 20000, "brownies kunafa.jpeg", "best", "Dubai", "Brownies fudgy dengan topping pistachio yang gurih. Cokelatnya pekat dan lembut, pas untuk pecinta cokelat dan pistachio."],
+  ["Milo Puddle Brownie", 17000, "brownies milo2.jpg", "best, "Milo", "Brownies fudgy dengan lelehan Milo yang nikmat, tekstur lembut dan rasa cokelat yang pekat. Cocok untuk pecinta cokelat."],
+  ["Milo Puddle Ice Cream Brownie", 22000, "brownies eskrim.jpg", "best", "Milo", "Brownies fudgy dengan lelehan Milo yang nikmat, disajikan dengan ice cream yang creamy dan menyegarkan. Perpaduan sempurna untuk pencinta dessert."]
 ].map(([name, price, img, tag, category, desc], i) => ({
   id: i + 1, name, price, img: IMG_DIR + img, tags: tag ? [tag] : [], category, desc
 }));
