@@ -185,7 +185,7 @@ footer a:hover{color:var(--sun)}
   </div>
  </div>
 </div>
-<div class="strip"><div class="wrap"><span>Tanpa pengawet</span><span>Bahan import dan lokal pilihan</span><span>Buka setiap hari 08.00 - 18.00</span></div></div>
+<div class="strip"><div class="wrap"><span>Tanpa pengawet</span><span>Bahan import dan lokal pilihan</span></div>
 
 <section id="produk">
  <div class="wrap">
@@ -280,7 +280,7 @@ const D="images/produk/";
 // [nama, harga, gambar, tag, kategori, deskripsi]
 const PRODUCTS=[
 ["Dubai Chewy Cookie",20000,"dubai.jpg","new","Dubai","Chewy cookie premium dengan tekstur lembut dan rasa khas ala Dubai."],
-["Dubai Chewy Cookie Dancow",22000,"dancow.jpeg","new","Dubai","Chewy cookie premium dengan tekstur lembut dan rasa khas ala Dubai."],
+["Dubai Chewy Cookie Dancow", 22000, "dancow.jpeg", "new", "Dancow", "Chewy cookie dengan tekstur luar yang sedikit renyah dan bagian dalam yang lembut. Dipadukan dengan cita rasa susu Dancow yang creamy dan manis, cocok untuk camilan spesial."]
 ["Scoopable Cookie Choco Pistachio",12000,"pistachio.jpeg","new","Cookies","Scoopable Cookie Choco Pistachio Tanpa Kunafa."],
 ["Scoopable Classic Original",12000,"classic og.jpeg","new","Cookies","Scoopable Cookie Classic Original Feeling Dark Choco."],
 ["Scoopable Cookie Velvet",12000,"keju.jpeg","new","Cookies","Scoopable Cookie Velvet Feeling Cheese."],
@@ -305,6 +305,8 @@ const PRODUCTS=[
 ["Little Rich Soft Cookie",30000,"little rich soft cookie.jpeg","new","Dubai","Soft cookie mini dengan rasa yang lebih kaya dan intens."],
 ["Gabin Ice Cream",13000,"gabin.jpeg","new","Dubai","Es krim creamy yang diapit biskuit gabin renyah. Dingin, manis, dan pas untuk camilan santai."],
 ["Brownie Pistachio",20000,"brownies kunafa.jpeg","new","Dubai","Brownies fudgy dengan topping pistachio yang gurih. Cokelatnya pekat dan lembut, pas untuk pecinta cokelat dan pistachio."]
+["Milo Puddle Brownie", 17000, "brownies milo.jpeg", "new", "Milo", "Brownies fudgy dengan lelehan Milo yang nikmat, tekstur lembut dan rasa cokelat yang pekat. Cocok untuk pecinta cokelat."],
+["Milo Puddle Ice Cream Brownie", 22000, "brownies eskrim.jpeg", "new", "Milo", "Brownies fudgy dengan lelehan Milo yang nikmat, disajikan dengan ice cream yang creamy dan menyegarkan. Perpaduan sempurna untuk pencinta dessert."]
 ].map((a,i)=>({id:i+1,name:a[0],price:a[1],img:D+a[2],tags:a[3]?[a[3]]:[],category:a[4],desc:a[5]}));
 
 const $=id=>document.getElementById(id);
